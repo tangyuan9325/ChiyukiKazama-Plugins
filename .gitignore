@@ -1,0 +1,17 @@
+# Build outputs and local tooling
+**/bin/
+**/obj/
+**/dist/
+**/x64/
+**/Release/
+**/Debug/
+.vs/
+PublishOutput/
+artifacts/
+*.pdb
+*.obj
+*.tlog
+*.recipe
+*.lastbuildstate
+*.log
+*.cooldown

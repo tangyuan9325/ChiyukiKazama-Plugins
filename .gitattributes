@@ -1,0 +1,2 @@
+# Keep upstream snapshot bytes unchanged; disable CRLF conversion.
+* -text

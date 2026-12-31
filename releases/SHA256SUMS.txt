@@ -1,0 +1,5 @@
+a4fac86d2bf7c33e558c61ee1a8d3b4a5c5dda64240d63d2255397245d433b0d  releases/Auto-Pickup-Plugin/Autopickup-2.2.0.zip
+3e57a69f4db933f419937eb1cc8ba859b9b7faf210dbf5f9d810b4d0d117b6d9  releases/Commission-Quick-Claim/CommissionQuickClaim.zip
+f68f8bcf3b8c66596a2170fcda5f3d3094bad746be86df59cbb58dba9ae64036  releases/Gamepad-Custom-Plugin/GamepadCustomPlugin-1.2.3.zip
+37b95db095cef4d8a34c03b87a25901541ab43708e5b7687de0b081040674301  releases/Main-UI-Custom-Plugin/MainUICustomizer-1.1.2.zip
+001c4d9a31a57ab6c14c452feacad05ab2d1532379135a57d35d284e0aae90a7  releases/Skill-CD-Display-Plugin/DisplayCD-1.2.0.zip

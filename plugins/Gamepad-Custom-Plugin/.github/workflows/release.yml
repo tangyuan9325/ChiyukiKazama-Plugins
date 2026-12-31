@@ -1,0 +1,92 @@
+name: Build and release
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gamepad-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+      tag: ${{ steps.version.outputs.tag }}
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Resolve and validate version
+        id: version
+        run: |
+          $release = ./scripts/Get-ReleaseVersion.ps1
+          "version=$($release.Version)" >> $env:GITHUB_OUTPUT
+          "tag=$($release.Tag)" >> $env:GITHUB_OUTPUT
+
+      - name: Test configuration and version validation
+        if: github.event_name != 'workflow_dispatch'
+        run: ./scripts/tests/release-context.test.ps1
+
+      - name: Build Release x64 with version resources
+        run: ./build.ps1
+
+      - name: Compress, test, decompress and load the DLL in an isolated host
+        run: ./scripts/Compress-Release.ps1
+
+      - name: Package defaults and verify contents, versions and SHA256
+        run: ./publish.ps1 -DllPath ./obj/release/GamepadCustomPlugin.dll
+
+      - name: Test release state transitions without publishing
+        if: github.event_name != 'workflow_dispatch'
+        run: node --test scripts/tests/publish-release.test.cjs
+
+      - name: Retain package and verification reports for 14 days
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-${{ steps.version.outputs.tag }}
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: gamepad-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v7
+        with:
+          name: release-${{ needs.build.outputs.tag }}
+          path: dist
+
+      - name: Create draft, upload and verify ZIP, then publish
+        uses: actions/github-script@v8
+        env:
+          RELEASE_VERSION: ${{ needs.build.outputs.version }}
+        with:
+          github-token: ${{ github.token }}
+          script: |
+            const publish = require('./scripts/publish-release.cjs');
+            await publish({github, context, core});

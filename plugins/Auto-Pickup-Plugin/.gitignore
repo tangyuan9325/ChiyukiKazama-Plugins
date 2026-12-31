@@ -1,0 +1,42 @@
+# Local references, tests and generated files
+/reference/
+/tests/
+/docs/
+/bin/
+/obj/
+/dist/
+/x64/
+/Debug/
+/Release/
+/.tools/
+__pycache__/
+
+# Visual Studio and editor state
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.VC.db
+*.VC.opendb
+*.ipch
+
+# Compiler outputs, archives and diagnostics
+*.obj
+*.pdb
+*.ilk
+*.exp
+*.lib
+*.dll
+*.exe
+*.zip
+*.log
+*.dmp
+*.tmp
+*.bak
+
+# Local plugin state
+Autopickup.ini
+Autopickup.cooldown
+Autopickup.black
+config.ini.disabled

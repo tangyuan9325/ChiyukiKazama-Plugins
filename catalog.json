@@ -1,0 +1,358 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-31T22:50:00+08:00",
+  "owner": "ChiyukiKazama",
+  "scope": "ChiyukiKazama 当前全部公开仓库中的《原神》插件（独立插件仓库 + 其他仓库内嵌主插件）",
+  "enumeration": {
+    "endpoint": "https://api.github.com/users/ChiyukiKazama/repos?per_page=100&type=owner",
+    "public_repo_count": 17,
+    "fetched_at": "2026-12-31"
+  },
+  "plugins": [
+    {
+      "id": "auto-pickup",
+      "display_name": "自动拾取",
+      "kind": "standalone",
+      "source_repo": "https://github.com/ChiyukiKazama/Auto-Pickup-Plugin",
+      "source_path": ".",
+      "local_path": "plugins/Auto-Pickup-Plugin",
+      "default_branch": "master",
+      "commit": "9dbeaf150718897c766a92d9c5c9aca3b5979179",
+      "commit_date": "2026-12-30T18:32:27+08:00",
+      "version": "2.2.0",
+      "game_version": "7.3",
+      "dll": "Autopickup.dll",
+      "license": "NOASSERTION",
+      "license_note": "上游仓库未附根 LICENSE；NOTICE.md 说明基于花生的自动拾取插件开发，MinHook 为 BSD。",
+      "config": "plugins/Auto-Pickup-Plugin/config.ini",
+      "docs": "docs/plugins/auto-pickup.md",
+      "latest_release": {
+        "tag": "v2.2.0",
+        "name": "Autopickup 2.2.0",
+        "published_at": "2026-12-30T10:34:17Z",
+        "target_commitish": "9dbeaf150718897c766a92d9c5c9aca3b5979179",
+        "asset_name": "Autopickup-2.2.0.zip",
+        "download_url": "https://github.com/ChiyukiKazama/Auto-Pickup-Plugin/releases/download/v2.2.0/Autopickup-2.2.0.zip",
+        "digest": "sha256:a4fac86d2bf7c33e558c61ee1a8d3b4a5c5dda64240d63d2255397245d433b0d",
+        "path": "releases/Auto-Pickup-Plugin/Autopickup-2.2.0.zip",
+        "size": 105155,
+        "sha256": "a4fac86d2bf7c33e558c61ee1a8d3b4a5c5dda64240d63d2255397245d433b0d"
+      }
+    },
+    {
+      "id": "commission-quick-claim",
+      "display_name": "委托奖励快捷领取",
+      "kind": "standalone",
+      "source_repo": "https://github.com/ChiyukiKazama/Commission-Quick-Claim",
+      "source_path": ".",
+      "local_path": "plugins/Commission-Quick-Claim",
+      "default_branch": "master",
+      "commit": "931338d032b5b788a5e16a90542f2267e4f59af5",
+      "commit_date": "2026-10-20T13:23:19+08:00",
+      "version": "0.2.0",
+      "game_version": "运行时校验游戏构建与函数签名",
+      "dll": "CommissionQuickClaim.dll",
+      "license": "AGPL-3.0",
+      "license_note": "上游 README 未标注固定游戏版本；初始化时校验 build 与函数签名。",
+      "config": "plugins/Commission-Quick-Claim/config.ini",
+      "docs": "docs/plugins/commission-quick-claim.md",
+      "latest_release": {
+        "tag": "v0.2.0",
+        "name": "v0.2.0",
+        "published_at": "2026-10-20T05:37:20Z",
+        "target_commitish": "master",
+        "asset_name": "CommissionQuickClaim.zip",
+        "download_url": "https://github.com/ChiyukiKazama/Commission-Quick-Claim/releases/download/v0.2.0/CommissionQuickClaim.zip",
+        "digest": "sha256:3e57a69f4db933f419937eb1cc8ba859b9b7faf210dbf5f9d810b4d0d117b6d9",
+        "path": "releases/Commission-Quick-Claim/CommissionQuickClaim.zip",
+        "size": 36091,
+        "sha256": "3e57a69f4db933f419937eb1cc8ba859b9b7faf210dbf5f9d810b4d0d117b6d9"
+      }
+    },
+    {
+      "id": "gamepad-custom",
+      "display_name": "手柄自定义功能插件",
+      "kind": "standalone",
+      "source_repo": "https://github.com/ChiyukiKazama/Gamepad-Custom-Plugin",
+      "source_path": ".",
+      "local_path": "plugins/Gamepad-Custom-Plugin",
+      "default_branch": "master",
+      "commit": "109ef5c0017bc6f524eaf9d2c899709904134b1d",
+      "commit_date": "2026-12-26T20:21:49+08:00",
+      "version": "1.2.3",
+      "game_version": "7.3",
+      "dll": "GamepadCustomPlugin.dll",
+      "license": "AGPL-3.0",
+      "license_note": "MinHook 随仓库提供；详见 THIRD_PARTY_NOTICES.md。",
+      "config": "plugins/Gamepad-Custom-Plugin/config.ini",
+      "docs": "docs/plugins/gamepad-custom.md",
+      "latest_release": {
+        "tag": "v1.2.3",
+        "name": "GamepadCustomPlugin 1.2.3",
+        "published_at": "2026-12-26T12:43:08Z",
+        "target_commitish": "109ef5c0017bc6f524eaf9d2c899709904134b1d",
+        "asset_name": "GamepadCustomPlugin-1.2.3.zip",
+        "download_url": "https://github.com/ChiyukiKazama/Gamepad-Custom-Plugin/releases/download/v1.2.3/GamepadCustomPlugin-1.2.3.zip",
+        "digest": "sha256:f68f8bcf3b8c66596a2170fcda5f3d3094bad746be86df59cbb58dba9ae64036",
+        "path": "releases/Gamepad-Custom-Plugin/GamepadCustomPlugin-1.2.3.zip",
+        "size": 165417,
+        "sha256": "f68f8bcf3b8c66596a2170fcda5f3d3094bad746be86df59cbb58dba9ae64036"
+      }
+    },
+    {
+      "id": "main-ui-custom",
+      "display_name": "主界面 UI 自定义",
+      "kind": "standalone",
+      "source_repo": "https://github.com/ChiyukiKazama/Main-UI-Custom-Plugin",
+      "source_path": ".",
+      "local_path": "plugins/Main-UI-Custom-Plugin",
+      "default_branch": "master",
+      "commit": "e323ceca4afcb292ff4f2e1538747b4279c3cfcc",
+      "commit_date": "2026-12-26T20:19:02+08:00",
+      "version": "1.1.2",
+      "game_version": "7.3",
+      "dll": "MainUICustomizer.dll",
+      "license": "AGPL-3.0",
+      "license_note": "MinHook 随仓库提供。",
+      "config": "plugins/Main-UI-Custom-Plugin/config.ini",
+      "docs": "docs/plugins/main-ui-custom.md",
+      "latest_release": {
+        "tag": "v1.1.2",
+        "name": "MainUICustomizer 1.1.2",
+        "published_at": "2026-12-26T12:43:22Z",
+        "target_commitish": "e323ceca4afcb292ff4f2e1538747b4279c3cfcc",
+        "asset_name": "MainUICustomizer-1.1.2.zip",
+        "download_url": "https://github.com/ChiyukiKazama/Main-UI-Custom-Plugin/releases/download/v1.1.2/MainUICustomizer-1.1.2.zip",
+        "digest": "sha256:37b95db095cef4d8a34c03b87a25901541ab43708e5b7687de0b081040674301",
+        "path": "releases/Main-UI-Custom-Plugin/MainUICustomizer-1.1.2.zip",
+        "size": 486111,
+        "sha256": "37b95db095cef4d8a34c03b87a25901541ab43708e5b7687de0b081040674301"
+      }
+    },
+    {
+      "id": "skill-cd-display",
+      "display_name": "显示全队技能 CD",
+      "kind": "standalone",
+      "source_repo": "https://github.com/ChiyukiKazama/Skill-CD-Display-Plugin",
+      "source_path": ".",
+      "local_path": "plugins/Skill-CD-Display-Plugin",
+      "default_branch": "master",
+      "commit": "9528a5e81fff5843fdcd596eab442bd0830999be",
+      "commit_date": "2026-12-27T16:24:26+08:00",
+      "version": "1.2.0",
+      "game_version": "7.3.0",
+      "dll": "DisplayCD.dll",
+      "license": "AGPL-3.0",
+      "license_note": "抽取自 FufuLauncher.UnlockerIsland feature/displayCD；MinHook 为 BSD。",
+      "config": "plugins/Skill-CD-Display-Plugin/config.ini",
+      "docs": "docs/plugins/skill-cd-display.md",
+      "latest_release": {
+        "tag": "v1.2.0",
+        "name": "DisplayCD 1.2.0",
+        "published_at": "2026-12-27T08:29:10Z",
+        "target_commitish": "9528a5e81fff5843fdcd596eab442bd0830999be",
+        "asset_name": "DisplayCD-1.2.0.zip",
+        "download_url": "https://github.com/ChiyukiKazama/Skill-CD-Display-Plugin/releases/download/v1.2.0/DisplayCD-1.2.0.zip",
+        "digest": "sha256:001c4d9a31a57ab6c14c452feacad05ab2d1532379135a57d35d284e0aae90a7",
+        "path": "releases/Skill-CD-Display-Plugin/DisplayCD-1.2.0.zip",
+        "size": 410961,
+        "sha256": "001c4d9a31a57ab6c14c452feacad05ab2d1532379135a57d35d284e0aae90a7"
+      }
+    },
+    {
+      "id": "fufuplugin-unlocker-island",
+      "display_name": "FufuLauncher 主插件核心",
+      "kind": "standalone",
+      "source_repo": "https://github.com/ChiyukiKazama/FufuLauncher.UnlockerIsland",
+      "source_path": ".",
+      "local_path": "plugins/FufuLauncher.UnlockerIsland",
+      "default_branch": "master",
+      "commit": "83aa338168512d34885796bd990522cd48a7fb16",
+      "commit_date": "2026-12-20T12:31:25+08:00",
+      "version": "随 FufuLauncher 发布（参考配置版本 1.7.3）",
+      "game_version": "7.3",
+      "dll": "FufuLauncher.UnlockerIsland.dll",
+      "outputs": [
+        "FufuLauncher.UnlockerIsland.dll",
+        "Launcher.dll",
+        "Launcher_2.exe"
+      ],
+      "license": "AGPL-3.0",
+      "license_note": "仓库自带 config.ini 缺失；配套配置参考 configs/FufuLauncher-FuFuPlugin/config.ini。",
+      "config": "configs/FufuLauncher-FuFuPlugin/config.ini",
+      "docs": "docs/plugins/fufuplugin-unlocker-island.md",
+      "latest_release": null
+    },
+    {
+      "id": "genshin-valhalla-main-plugin",
+      "display_name": "原神英灵殿主插件（内嵌）",
+      "kind": "embedded",
+      "source_repo": "https://github.com/ChiyukiKazama/Genshin-Valhalla",
+      "source_path": "native/MainPlugin",
+      "local_path": "embedded/Genshin-Valhalla",
+      "default_branch": "master",
+      "commit": "a4712d8ab182d63b74627878e7af3bd9f604ee1f",
+      "commit_date": "2026-12-30T18:05:29+08:00",
+      "version": "1.0.0.0（Version.props）",
+      "game_version": "7.3",
+      "dll": "MainPlugin.dll",
+      "license": "AGPL-3.0",
+      "license_note": "native/LICENSE 为 AGPL-3.0；仓库根 LICENSE 为 MIT，仅覆盖 C# 启动器部分。",
+      "config": "embedded/Genshin-Valhalla/GenshinValhalla/Plugins/Main/config.ini",
+      "docs": "docs/plugins/genshin-valhalla-main-plugin.md",
+      "source_attribution": {
+        "license_file": "embedded/Genshin-Valhalla/native/LICENSE",
+        "version_file": "embedded/Genshin-Valhalla/Version.props",
+        "excluded_artifacts": "native/MainPlugin/MainPlugin/x64/ 下的 *.obj、*.tlog、*.recipe、*.lastbuildstate"
+      },
+      "latest_release": null
+    }
+  ],
+  "reference_configs": [
+    {
+      "id": "fufuplugin-config",
+      "path": "configs/FufuLauncher-FuFuPlugin/config.ini",
+      "source_repo": "https://github.com/ChiyukiKazama/FufuLauncher",
+      "source_path": "FufuLauncher/Plugins/FuFuPlugin/config.ini",
+      "commit": "1f9e009bb0bd1e3134a608728b40019f5f5742fa",
+      "commit_date": "2026-12-21T07:42:05+08:00",
+      "blob_sha": "96efc0484f759b4fca94eec062921d806eea116e",
+      "note": "主插件配套配置参考；@LauncherVersion@ 由 FufuLauncher 构建时替换。"
+    }
+  ],
+  "releases": [
+    {
+      "tag": "v2.2.0",
+      "name": "Autopickup 2.2.0",
+      "published_at": "2026-12-30T10:34:17Z",
+      "target_commitish": "9dbeaf150718897c766a92d9c5c9aca3b5979179",
+      "asset_name": "Autopickup-2.2.0.zip",
+      "download_url": "https://github.com/ChiyukiKazama/Auto-Pickup-Plugin/releases/download/v2.2.0/Autopickup-2.2.0.zip",
+      "digest": "sha256:a4fac86d2bf7c33e558c61ee1a8d3b4a5c5dda64240d63d2255397245d433b0d",
+      "path": "releases/Auto-Pickup-Plugin/Autopickup-2.2.0.zip",
+      "size": 105155,
+      "sha256": "a4fac86d2bf7c33e558c61ee1a8d3b4a5c5dda64240d63d2255397245d433b0d"
+    },
+    {
+      "tag": "v0.2.0",
+      "name": "v0.2.0",
+      "published_at": "2026-10-20T05:37:20Z",
+      "target_commitish": "master",
+      "asset_name": "CommissionQuickClaim.zip",
+      "download_url": "https://github.com/ChiyukiKazama/Commission-Quick-Claim/releases/download/v0.2.0/CommissionQuickClaim.zip",
+      "digest": "sha256:3e57a69f4db933f419937eb1cc8ba859b9b7faf210dbf5f9d810b4d0d117b6d9",
+      "path": "releases/Commission-Quick-Claim/CommissionQuickClaim.zip",
+      "size": 36091,
+      "sha256": "3e57a69f4db933f419937eb1cc8ba859b9b7faf210dbf5f9d810b4d0d117b6d9"
+    },
+    {
+      "tag": "v1.2.3",
+      "name": "GamepadCustomPlugin 1.2.3",
+      "published_at": "2026-12-26T12:43:08Z",
+      "target_commitish": "109ef5c0017bc6f524eaf9d2c899709904134b1d",
+      "asset_name": "GamepadCustomPlugin-1.2.3.zip",
+      "download_url": "https://github.com/ChiyukiKazama/Gamepad-Custom-Plugin/releases/download/v1.2.3/GamepadCustomPlugin-1.2.3.zip",
+      "digest": "sha256:f68f8bcf3b8c66596a2170fcda5f3d3094bad746be86df59cbb58dba9ae64036",
+      "path": "releases/Gamepad-Custom-Plugin/GamepadCustomPlugin-1.2.3.zip",
+      "size": 165417,
+      "sha256": "f68f8bcf3b8c66596a2170fcda5f3d3094bad746be86df59cbb58dba9ae64036"
+    },
+    {
+      "tag": "v1.1.2",
+      "name": "MainUICustomizer 1.1.2",
+      "published_at": "2026-12-26T12:43:22Z",
+      "target_commitish": "e323ceca4afcb292ff4f2e1538747b4279c3cfcc",
+      "asset_name": "MainUICustomizer-1.1.2.zip",
+      "download_url": "https://github.com/ChiyukiKazama/Main-UI-Custom-Plugin/releases/download/v1.1.2/MainUICustomizer-1.1.2.zip",
+      "digest": "sha256:37b95db095cef4d8a34c03b87a25901541ab43708e5b7687de0b081040674301",
+      "path": "releases/Main-UI-Custom-Plugin/MainUICustomizer-1.1.2.zip",
+      "size": 486111,
+      "sha256": "37b95db095cef4d8a34c03b87a25901541ab43708e5b7687de0b081040674301"
+    },
+    {
+      "tag": "v1.2.0",
+      "name": "DisplayCD 1.2.0",
+      "published_at": "2026-12-27T08:29:10Z",
+      "target_commitish": "9528a5e81fff5843fdcd596eab442bd0830999be",
+      "asset_name": "DisplayCD-1.2.0.zip",
+      "download_url": "https://github.com/ChiyukiKazama/Skill-CD-Display-Plugin/releases/download/v1.2.0/DisplayCD-1.2.0.zip",
+      "digest": "sha256:001c4d9a31a57ab6c14c452feacad05ab2d1532379135a57d35d284e0aae90a7",
+      "path": "releases/Skill-CD-Display-Plugin/DisplayCD-1.2.0.zip",
+      "size": 410961,
+      "sha256": "001c4d9a31a57ab6c14c452feacad05ab2d1532379135a57d35d284e0aae90a7"
+    }
+  ],
+  "excluded_repositories": [
+    {
+      "repo": "Genshin-Valhalla",
+      "fork": false,
+      "category": "launcher",
+      "handling": "启动器不收录；内嵌 native/MainPlugin 抽取到 embedded/Genshin-Valhalla"
+    },
+    {
+      "repo": "FufuLauncher",
+      "fork": true,
+      "category": "launcher-fork",
+      "handling": "不收录启动器；FuFuPlugin/config.ini 作为参考配置收录"
+    },
+    {
+      "repo": "Better-PetitPlanet",
+      "fork": false,
+      "category": "other-game-launcher",
+      "handling": "不收录"
+    },
+    {
+      "repo": "Istaroth",
+      "fork": true,
+      "category": "tool-fork",
+      "handling": "不收录，非插件"
+    },
+    {
+      "repo": "Osmium",
+      "fork": true,
+      "category": "remote-tool-fork",
+      "handling": "不收录，非插件"
+    },
+    {
+      "repo": "QQ-agent",
+      "fork": true,
+      "category": "bot-fork",
+      "handling": "不收录"
+    },
+    {
+      "repo": "Bilibili-Evolved",
+      "fork": true,
+      "category": "userscript-fork",
+      "handling": "不收录"
+    },
+    {
+      "repo": "codex-auth-helper",
+      "fork": true,
+      "category": "helper-fork",
+      "handling": "不收录"
+    },
+    {
+      "repo": "Text-Sentiment-Tagger-Based-on-Qwen-Chat-Model",
+      "fork": false,
+      "category": "demo",
+      "handling": "不收录"
+    },
+    {
+      "repo": "Realistic-Street-Corner-Scene-Made-by-Astra",
+      "fork": false,
+      "category": "scene-demo",
+      "handling": "不收录"
+    },
+    {
+      "repo": "Low-Poly-Shrine-Miniature-Made-by-Astra",
+      "fork": false,
+      "category": "model-demo",
+      "handling": "不收录"
+    }
+  ],
+  "notes": [
+    "本仓库源码为上游默认分支浅克隆快照；未修改上游业务代码。",
+    "发布包为上游 GitHub Release 原始 ZIP；sha256 与 GitHub 资产 digest 一致。",
+    "未在本机重新构建独立插件；embedded/Genshin-Valhalla 的 MainPlugin 已用 VS 2022 Build Tools v143 做过一次 Release|x64 构建验证。"
+  ]
+}

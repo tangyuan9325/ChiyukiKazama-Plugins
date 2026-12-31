@@ -1,0 +1,88 @@
+name: Build and release
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 20
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Read version from config.ini
+        id: version
+        shell: pwsh
+        run: |
+          $release = ./scripts/Get-ReleaseVersion.ps1
+          "version=$($release.Version)" >> $env:GITHUB_OUTPUT
+
+      - name: Build and verify Release x64 package
+        shell: pwsh
+        run: ./build.ps1
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Autopickup-${{ steps.version.outputs.version }}
+          path: dist/Autopickup-${{ steps.version.outputs.version }}.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  release:
+    needs: build
+    if: github.event_name == 'workflow_dispatch' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: autopickup-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: Autopickup-${{ needs.build.outputs.version }}
+          path: dist
+
+      - name: Publish the verified ZIP
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          set -euo pipefail
+          archive="dist/Autopickup-$VERSION.zip"
+          test -s "$archive"
+          label="$VERSION"
+          preview=false
+          latest=true
+          if [[ "$GITHUB_REF" != refs/heads/master ]]; then
+            label="$VERSION-preview.${GITHUB_SHA:0:12}"
+            preview=true
+            latest=false
+          fi
+          tag="v$label"
+          existing=$(gh api "repos/$GH_REPO/git/matching-refs/tags/$tag" --jq ".[] | select(.ref == \"refs/tags/$tag\") | .object.sha")
+          if [[ -n "$existing" && "$existing" != "$GITHUB_SHA" ]]; then
+            echo "::error::$tag already points to another commit"
+            exit 1
+          fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Release or draft $tag already exists. Skipping."
+            exit 0
+          fi
+          gh release create "$tag" "$archive" --target "$GITHUB_SHA" \
+            --title "Autopickup $label" --generate-notes \
+            --prerelease="$preview" --latest="$latest"

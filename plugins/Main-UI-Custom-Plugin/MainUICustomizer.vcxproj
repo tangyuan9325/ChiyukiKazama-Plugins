@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64"><Configuration>Debug</Configuration><Platform>x64</Platform></ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64"><Configuration>Release</Configuration><Platform>x64</Platform></ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals"><ProjectGuid>{7799A3E4-D555-4C66-BB45-4AF78DE52912}</ProjectGuid><ProjectName>MainUICustomizer</ProjectName><Keyword>Win32Proj</Keyword><WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Label="Configuration"><ConfigurationType>DynamicLibrary</ConfigurationType><UseDebugLibraries Condition="'$(Configuration)'=='Debug'">true</UseDebugLibraries><UseDebugLibraries Condition="'$(Configuration)'!='Debug'">false</UseDebugLibraries><PlatformToolset>v145</PlatformToolset><CharacterSet>Unicode</CharacterSet></PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup><OutDir>$(ProjectDir)bin\$(Platform)\$(Configuration)\</OutDir><IntDir>$(ProjectDir)obj\$(Platform)\$(Configuration)\</IntDir><TargetName>MainUICustomizer</TargetName><LinkIncremental>false</LinkIncremental></PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile><WarningLevel>Level4</WarningLevel><SDLCheck>true</SDLCheck><LanguageStandard>stdcpp17</LanguageStandard><ConformanceMode>true</ConformanceMode><ExceptionHandling>Async</ExceptionHandling><PrecompiledHeader>NotUsing</PrecompiledHeader><RuntimeLibrary Condition="'$(Configuration)'=='Release'">MultiThreaded</RuntimeLibrary><RuntimeLibrary Condition="'$(Configuration)'=='Debug'">MultiThreadedDebug</RuntimeLibrary><Optimization Condition="'$(Configuration)'=='Release'">MaxSpeed</Optimization><PreprocessorDefinitions>WIN32_LEAN_AND_MEAN;NOMINMAX;_CRT_SECURE_NO_WARNINGS;%(PreprocessorDefinitions)</PreprocessorDefinitions><AdditionalIncludeDirectories>$(ProjectDir)vendor\minhook\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions></ClCompile>
+    <Link><SubSystem>Windows</SubSystem><GenerateDebugInformation>true</GenerateDebugInformation><AdditionalDependencies>user32.lib;xinput.lib;%(AdditionalDependencies)</AdditionalDependencies><ImportLibrary>$(IntDir)$(TargetName).lib</ImportLibrary></Link>
+  </ItemDefinitionGroup>
+  <ItemGroup><ClCompile Include="src\Plugin.cpp" /><ClCompile Include="src\Support.cpp" /><ClCompile Include="vendor\minhook\src\buffer.c" /><ClCompile Include="vendor\minhook\src\hook.c" /><ClCompile Include="vendor\minhook\src\trampoline.c" /><ClCompile Include="vendor\minhook\src\hde\hde64.c" /></ItemGroup>
+  <ItemGroup><ClCompile Include="src\Settings.cpp" /><ClCompile Include="src\ElementPolicy.cpp" /><ClCompile Include="src\Engine.cpp" /></ItemGroup>
+  <ItemGroup><ClInclude Include="src\**\*.h" /><None Include="config.ini" /></ItemGroup>
+  <ItemGroup>
+    <ResourceCompile Include="src\MainUICustomizer.rc">
+      <AdditionalIncludeDirectories>$(IntDir);%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <Target Name="GeneratePluginVersion" BeforeTargets="ClCompile;ResourceCompile">
+    <PropertyGroup>
+      <_ConfigText>$([System.IO.File]::ReadAllText('$(ProjectDir)config.ini'))</_ConfigText>
+      <_General>$([System.Text.RegularExpressions.Regex]::Match('$(_ConfigText)', '(?ms)^\[General\][ \t]*\r?\n.*?(?=^\[|\z)').Value)</_General>
+      <_Version>$([System.Text.RegularExpressions.Regex]::Match('$(_General)', '(?m)^Version[ \t]*=[ \t]*((?:0|[1-9][0-9]{0,4})(?:\.(?:0|[1-9][0-9]{0,4})){2})[ \t]*\r?$').Groups[1].Value)</_Version>
+    </PropertyGroup>
+    <Error Condition="'$(_Version)' == '' Or $([System.Text.RegularExpressions.Regex]::Matches('$(_ConfigText)', '(?m)^\[General\][ \t]*\r?$').Count) != 1 Or $([System.Text.RegularExpressions.Regex]::Matches('$(_General)', '(?m)^Version[ \t]*=').Count) != 1"
+           Text="Expected one [General] Version = major.minor.patch in config.ini." />
+    <Error Condition="$([System.Version]::Parse('$(_Version)').Major) &gt; 65535 Or $([System.Version]::Parse('$(_Version)').Minor) &gt; 65535 Or $([System.Version]::Parse('$(_Version)').Build) &gt; 65535"
+           Text="Version components must be in 0..65535." />
+    <WriteLinesToFile File="$(IntDir)PluginVersion.g.h" Overwrite="true" WriteOnlyWhenDifferent="true"
+                      Lines="#define PLUGIN_VERSION &quot;$(_Version)&quot;;#define PLUGIN_FILE_VERSION $(_Version.Replace('.',',')),0;#define PLUGIN_FILE_VERSION_STRING &quot;$(_Version).0&quot;" />
+    <Message Text="$(TargetName) $(_Version)" Importance="High" />
+  </Target>
+  <Target Name="CopyDefaultConfig" AfterTargets="Build">
+    <!-- Refresh only copies we wrote. An edited or pre-existing INI belongs to the user. -->
+    <ReadLinesFromFile File="$(IntDir)default-config.sha256" Condition="Exists('$(IntDir)default-config.sha256')">
+      <Output TaskParameter="Lines" PropertyName="_LastDefaultHash" />
+    </ReadLinesFromFile>
+    <GetFileHash Files="$(OutDir)config.ini" Condition="Exists('$(OutDir)config.ini')">
+      <Output TaskParameter="Hash" PropertyName="_OutputConfigHash" />
+    </GetFileHash>
+    <PropertyGroup>
+      <_CopyDefault Condition="'$(SyncDefaultConfig)' == 'true' Or !Exists('$(OutDir)config.ini') Or ('$(_LastDefaultHash)' != '' And '$(_LastDefaultHash)' == '$(_OutputConfigHash)')">true</_CopyDefault>
+    </PropertyGroup>
+    <GetFileHash Files="$(ProjectDir)config.ini">
+      <Output TaskParameter="Hash" PropertyName="_DefaultConfigHash" />
+    </GetFileHash>
+    <Copy SourceFiles="$(ProjectDir)config.ini" DestinationFiles="$(OutDir)config.ini" Condition="'$(_CopyDefault)' == 'true' And '$(_DefaultConfigHash)' != '$(_OutputConfigHash)'" />
+    <WriteLinesToFile File="$(IntDir)default-config.sha256" Lines="$(_DefaultConfigHash)" Overwrite="true" WriteOnlyWhenDifferent="true" Condition="'$(_CopyDefault)' == 'true' Or '$(_DefaultConfigHash)' == '$(_OutputConfigHash)'" />
+    <Message Text="Preserved existing output config.ini. Packaging uses the project defaults." Importance="High" Condition="'$(_CopyDefault)' != 'true' And '$(_DefaultConfigHash)' != '$(_OutputConfigHash)'" />
+  </Target>
+</Project>

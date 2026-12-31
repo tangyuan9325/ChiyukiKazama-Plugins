@@ -1,0 +1,30 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "CommissionQuickClaim", "CommissionQuickClaim.vcxproj", "{803C5490-F54D-4B48-B265-66E210F52451}"
+EndProject
+Project("{BC8A1FFA-BEE3-4634-8014-F334798102B3}") = "MinHook", "vendor\minhook\MinHook.vcxproj", "{D2CB6E80-DAAB-4244-896C-A31D0511E75C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{803C5490-F54D-4B48-B265-66E210F52451}.Debug|x64.ActiveCfg = Debug|x64
+		{803C5490-F54D-4B48-B265-66E210F52451}.Debug|x64.Build.0 = Debug|x64
+		{803C5490-F54D-4B48-B265-66E210F52451}.Release|x64.ActiveCfg = Release|x64
+		{803C5490-F54D-4B48-B265-66E210F52451}.Release|x64.Build.0 = Release|x64
+		{D2CB6E80-DAAB-4244-896C-A31D0511E75C}.Debug|x64.ActiveCfg = Debug|x64
+		{D2CB6E80-DAAB-4244-896C-A31D0511E75C}.Debug|x64.Build.0 = Debug|x64
+		{D2CB6E80-DAAB-4244-896C-A31D0511E75C}.Release|x64.ActiveCfg = Release|x64
+		{D2CB6E80-DAAB-4244-896C-A31D0511E75C}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {954B5131-C2C5-4C4A-B1DC-523A685BD33D}
+	EndGlobalSection
+EndGlobal

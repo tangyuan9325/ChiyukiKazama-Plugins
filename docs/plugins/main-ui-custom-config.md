@@ -1,0 +1,40 @@
+<!-- 本表由 config.ini 生成：plugins/Main-UI-Custom-Plugin/config.ini -->
+
+| 配置节 | 显示名 | 类型 | 默认值 | 说明 |
+| --- | --- | --- | --- | --- |
+| Scale | 主界面元素缩放 | float | 1 | 0.25～2.5，1为原始大小；完整HUD单元保持原生定位点缩放，边距单独生效 |
+| MarginLeft | 主界面左边距 | float | 0 | -4000～4000，正数从原始左边界向内留白，负数向外扩展 |
+| MarginRight | 主界面右边距 | float | 0 | -4000～4000，正数从原始右边界向内留白，负数向外扩展 |
+| MarginTop | 主界面上边距 | float | 0 | -4000～4000，正数从原始上边界向内留白，负数向外扩展 |
+| MarginBottom | 主界面下边距 | float | 0 | -4000～4000，正数从原始下边界向内留白，负数向外扩展 |
+| HideAll | 隐藏主界面所有UI | bool | 0 | — |
+| HideKeyHints | 隐藏键位提示 | bool | 0 | 隐藏角色切换及技能操作区域的键位提示 |
+| HideTopButtons | 隐藏左上角按钮组 | bool | 0 | 隐藏小地图周围的派蒙、联机、元素视野、任务入口、教程入口、至冬图标等按钮，保留小地图和任务追踪文字 |
+| HideMiniMap | 隐藏小地图 | bool | 0 | — |
+| HidePaimon | 隐藏派蒙菜单入口 | bool | 0 | — |
+| HideSnezhnayaIcon | 隐藏至冬手册图标 | bool | 0 | 受“隐藏左上角按钮组”控制 |
+| HideQuestButton | 隐藏任务入口 | bool | 0 | 隐藏小地图下方的感叹号旗帜图标 |
+| HideTutorialEntry | 隐藏教程入口 | bool | 0 | — |
+| HideQuestTrack | 隐藏任务追踪与指引 | bool | 0 | 包括任务标题、目标图标、距离及任务提示/指引 |
+| HideCoop | 隐藏联机入口 | bool | 0 | — |
+| HideElementalSight | 隐藏元素视野入口 | bool | 0 | — |
+| HideMainButtons | 隐藏右上角按钮组 | bool | 0 | 隐藏右上角功能按钮，覆盖活动、背包、角色、祈愿、纪行、手册和千星奇域入口 |
+| AlignRightButtons | 右上角剩余按钮自动右对齐 | bool | 0 | 隐藏右上角部分按钮后，按原顺序向右补齐空位；关闭后还原位置 |
+| HideMiliastraEntrance | 隐藏千星奇域入口 | bool | 0 | 隐藏主界面的千星奇域入口按钮 |
+| HideActivities | 隐藏活动入口 | bool | 0 | — |
+| HideBattlePass | 隐藏纪行入口 | bool | 0 | — |
+| HideGacha | 隐藏祈愿入口 | bool | 0 | — |
+| HideHandbook | 隐藏冒险之证入口 | bool | 0 | — |
+| HideBag | 隐藏背包入口 | bool | 0 | — |
+| HideCharacter | 隐藏角色入口 | bool | 0 | — |
+| HidePing | 隐藏网络延迟显示 | bool | 0 | — |
+| HideTeam | 隐藏队伍栏 | bool | 0 | — |
+| HideSkillPanel | 隐藏技能及操作区域 | bool | 0 | 隐藏攻击、技能、跳跃、冲刺等操作按钮，不影响输入 |
+| HideHealthBar | 隐藏底部血量与状态 | bool | 0 | 隐藏底部的角色血量、等级及相关状态条 |
+| HideChatButton | 隐藏聊天按钮 | bool | 0 | 隐藏左下角聊天图标与Enter提示，不隐藏上方的消息内容显示 |
+| HideChatPanel | 隐藏聊天面板 | bool | 0 | 隐藏左下角消息内容显示区域及其背景，保留下方的聊天图标与Enter提示 |
+| HideInteraction | 隐藏交互提示 | bool | 0 | — |
+| ToggleKey | 恢复原始界面快捷键（切换） | key | 36 | 默认Home，再按一次恢复自定义；填入0禁用 |
+| HoldRestoreKey | 恢复原始界面快捷键（按住） | key | 18 | 默认Alt，按住显示原始HUD，松开恢复自定义；填入0禁用 |
+| DumpKey | 导出主界面节点快捷键 | key | 35 | 默认End，进入世界后按下，在插件目录生成ui-tree.txt，包含已隐藏节点 |
+| HiddenPaths | 自定义隐藏节点路径 | string | （空） | 从ui-tree.txt复制路径，多条用 \| 分隔；支持相对主界面路径；清空后恢复 |

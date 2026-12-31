@@ -1,0 +1,29 @@
+#include <winver.h>
+#include "PluginVersion.g.h"
+
+// The install ZIP contains only the plugin and its configuration.
+MINHOOK_LICENSE RCDATA "vendor\\minhook\\LICENSE.txt"
+
+1 VERSIONINFO
+FILEVERSION PLUGIN_FILE_VERSION
+PRODUCTVERSION PLUGIN_FILE_VERSION
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_DLL
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "Autopickup\0"
+            VALUE "FileVersion", PLUGIN_VERSION "\0"
+            VALUE "InternalName", "Autopickup"
+            VALUE "OriginalFilename", "Autopickup.dll\0"
+            VALUE "ProductName", "Autopickup\0"
+            VALUE "ProductVersion", PLUGIN_VERSION "\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END
